@@ -69,6 +69,11 @@
 	}
 
 	function gameOver() {
+		// Drop flashes still queued from the sequence being played back.
+		timers.forEach(clearTimeout);
+		timers = [];
+		later(() => (activeColor = null), 500);
+
 		msg = { key: 'sg.over' };
 		sequence = [];
 		if (level > highScore) {
@@ -81,6 +86,8 @@
 
 	function playerTurn(color) {
 		if (!gameActive) return;
+		// Round already complete (or not started): the next sequence is on its way.
+		if (playerSequence.length >= sequence.length) return;
 		playerSequence.push(color);
 		flash(color);
 
