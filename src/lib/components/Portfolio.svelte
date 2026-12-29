@@ -22,7 +22,7 @@
 							{#each p.technologies ?? [] as tech}<li>{tech}</li>{/each}
 						</ul>
 						<div class="project-links">
-							{#each Object.entries(p.options ?? {}) as [label, link]}
+							{#each Object.entries(pick(p.options, $locale) || {}) as [label, link]}
 								<a href={link} target="_blank" rel="noopener">{label}</a>
 							{/each}
 							{#each notices as notice}<p class="project-notice">{notice}</p>{/each}

@@ -355,18 +355,18 @@
     }
 }
 
-.timeline li {
+.timeline ol > li {
     position: relative;
     padding: 20px 24px 24px;
     border-radius: 12px;
     transition: background-color .3s ease, opacity .7s ease, translate .8s var(--ease);
 }
 
-.timeline li:hover {
+.timeline ol > li:hover {
     background-color: var(--surface);
 }
 
-.timeline li::before {
+.timeline ol > li::before {
     content: '';
     position: absolute;
     z-index: 1;
@@ -406,6 +406,16 @@
     color: #c4c4c4;
     font-size: 15px;
     line-height: 1.7;
+}
+
+.timeline ul.description {
+    display: grid;
+    gap: 4px;
+    padding-left: 18px;
+}
+
+.timeline ul.description ::marker {
+    color: var(--section-alt-color);
 }
 
 /* Skills: what, and where it was used */

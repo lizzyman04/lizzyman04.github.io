@@ -2,6 +2,7 @@
 	import SectionHeading from './SectionHeading.svelte';
 	import Skills from './Skills.svelte';
 	import Timeline from './Timeline.svelte';
+	import { apiUrl } from '$lib/api.js';
 	import { locale, t, pick } from '$lib/i18n.js';
 	import { pointer, reveal } from '$lib/motion.js';
 
@@ -75,15 +76,13 @@
 					</div>
 				</address>
 				<div class="link-content">
-					{#if profile.cv_link}
-						<a href={profile.cv_link} class="content-download" target="_blank" rel="noopener">{t('cv.download', $locale)}</a>
-					{/if}
+					<a href={apiUrl(`/api/cv/${$locale}`)} class="content-download">{t('cv.download', $locale)}</a>
 					<ul class="content-follow">
 						<li><a href="https://github.com/lizzyman04" class="github-link" aria-label="GitHub"><span class="css-icon github-icon"></span></a></li>
 						<li><a href="https://www.linkedin.com/in/lizzyman04" class="linkedin-link" aria-label="LinkedIn" target="_blank"><span class="css-icon linkedin-icon"></span></a></li>
 						<li><a href="https://tudocomlizzyman.com" class="blog-link" aria-label="Blog"><span class="css-icon blog-icon"></span></a></li>
 						<li><a href="https://www.instagram.com/lizzyman04" class="instagram-link" aria-label="Instagram" target="_blank"><span class="css-icon instagram-icon"></span></a></li>
-						<li><a href="https://wa.me/+258877603501" class="whatsapp-link" aria-label="WhatsApp" target="_blank"><span class="css-icon whatsapp-icon"></span></a></li>
+						<li><a href="https://wa.me/+258852603501" class="whatsapp-link" aria-label="WhatsApp" target="_blank"><span class="css-icon whatsapp-icon"></span></a></li>
 					</ul>
 				</div>
 			</div>
