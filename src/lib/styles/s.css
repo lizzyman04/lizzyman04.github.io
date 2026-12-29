@@ -676,7 +676,6 @@
     }
 }
 
-.introspection-see-more,
 .portfolio-see-more {
     margin-top: 72px;
     text-align: center;
@@ -692,76 +691,6 @@
 
 .see-more-link:hover {
     background-size: 100% 1px;
-}
-
-/* Introspection Section */
-.introspection-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 48px 32px;
-}
-
-.introspection {
-    position: relative;
-    max-width: 640px;
-}
-
-.introspection-image {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 14px;
-    background: var(--surface);
-}
-
-.introspection-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .9s var(--ease);
-}
-
-.introspection:hover img {
-    transform: scale(1.05);
-}
-
-.introspection-date {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    padding: 6px 16px;
-    border-radius: 0 14px 0 0;
-    background-color: var(--action);
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.introspection h2 {
-    margin: 20px 0 8px;
-    font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem);
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-.introspection h2 a {
-    color: inherit;
-    text-decoration: none;
-    transition: color .3s ease;
-}
-
-.introspection h2 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-}
-
-.introspection:hover h2 a {
-    color: var(--section-alt-color);
-}
-
-.introspection p {
-    color: #b5b5b5;
-    line-height: 1.7;
 }
 
 /* Labels sit inside the field and move up once it is in use */

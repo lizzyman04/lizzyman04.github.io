@@ -7,7 +7,6 @@
 	import Hero from '$lib/components/Hero.svelte';
 	import Resume from '$lib/components/Resume.svelte';
 	import Portfolio from '$lib/components/Portfolio.svelte';
-	import Introspection from '$lib/components/Introspection.svelte';
 	import GetInTouch from '$lib/components/GetInTouch.svelte';
 	import LangSwitch from '$lib/components/LangSwitch.svelte';
 	import SimonGame from '$lib/components/SimonGame.svelte';
@@ -15,7 +14,7 @@
 	let { data } = $props();
 	const c = data.content;
 
-	const sections = ['home', 'about-me', 'portfolio', 'introspection', 'hire-me'];
+	const sections = ['home', 'about-me', 'portfolio', 'hire-me'];
 	const colors = ['#c70039', '#035aa6', '#04a777'];
 	const fromUrl = () => sections.find((id) => id === location.hash.slice(1)) ?? 'home';
 
@@ -95,7 +94,6 @@
 		onShow={showRecord}
 	/>
 	<Portfolio visible={active === 'portfolio'} projects={c.projects} />
-	<Introspection visible={active === 'introspection'} introspections={c.introspections} />
 	<GetInTouch visible={active === 'hire-me'} email={c.profile?.email} />
 </main>
 

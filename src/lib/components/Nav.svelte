@@ -6,7 +6,6 @@
 	const items = [
 		{ id: 'about-me', key: 'nav.about' },
 		{ id: 'portfolio', key: 'nav.portfolio' },
-		{ id: 'introspection', key: 'nav.introspection' },
 		{ id: 'hire-me', key: 'nav.contact' }
 	];
 </script>

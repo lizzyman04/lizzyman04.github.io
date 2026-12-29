@@ -49,7 +49,6 @@ const messages = {
 	pt: {
 		'nav.about': 'CURRÍCULO',
 		'nav.portfolio': 'PORTFÓLIO',
-		'nav.introspection': 'INTROSPECÇÃO',
 		'nav.contact': 'CONECTE-ME',
 
 		'cv.title': 'CURRÍCULO',
@@ -80,9 +79,6 @@ const messages = {
 		'pf.subtitle': 'Alguns dos meus trabalhos',
 		'pf.seeMore': 'Clique-me para apreciar mais das minhas criações 🙃',
 
-		'in.title': 'INTROSPECÇÃO',
-		'in.subtitle': 'Como vejo o mundo',
-		'in.seeMore': 'Clique-me para ver mais das minhas introspecções e momentos de aprendizado 🙃',
 
 		'ct.title': 'CONECTE-ME',
 		'ct.subtitle': 'Vamos conversar?',
@@ -143,7 +139,6 @@ const messages = {
 	en: {
 		'nav.about': 'RÉSUMÉ',
 		'nav.portfolio': 'PORTFOLIO',
-		'nav.introspection': 'INTROSPECTION',
 		'nav.contact': 'CONNECT',
 
 		'cv.title': 'RÉSUMÉ',
@@ -174,9 +169,6 @@ const messages = {
 		'pf.subtitle': 'Some of my works',
 		'pf.seeMore': 'Click me to enjoy more of my creations 🙃',
 
-		'in.title': 'INTROSPECTION',
-		'in.subtitle': 'How I see the world',
-		'in.seeMore': 'Click me to see more of my introspections and learning moments 🙃',
 
 		'ct.title': 'CONNECT',
 		'ct.subtitle': "Let's talk?",
