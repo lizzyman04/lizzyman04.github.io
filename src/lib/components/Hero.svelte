@@ -55,7 +55,7 @@
 		</div>
 	</div>
 	<div class="contact-links">
-		<a href="mailto:admin@tudocomlizzyman.com" class="email-link" aria-label="Email"><span class="css-icon email-icon"></span></a>
+		<a href="mailto:admin@lizzyman04.com" class="email-link" aria-label="Email"><span class="css-icon email-icon"></span></a>
 		<a href="https://t.me/lizzyman04" class="telegram-link" aria-label="Telegram" target="_blank"><span class="css-icon telegram-icon"></span></a>
 		<a href="https://wa.me/+258852603501" class="whatsapp-link" aria-label="WhatsApp" target="_blank"><span class="css-icon whatsapp-icon"></span></a>
 		<a href="tel:+258852603501" class="tel-link" aria-label="Telefone / Phone" target="_blank"><span class="css-icon tel-icon"></span></a>

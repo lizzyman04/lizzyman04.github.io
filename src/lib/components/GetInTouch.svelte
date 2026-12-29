@@ -6,7 +6,7 @@
 
 	const ACTION = 'https://formspree.io/f/mvgprpek';
 
-	let { visible = false, email = 'admin@tudocomlizzyman.com' } = $props();
+	let { visible = false, email = 'admin@lizzyman04.com' } = $props();
 
 	// --- Newsletter subscribe ---
 	let subEmail = $state('');
