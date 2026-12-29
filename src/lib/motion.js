@@ -40,6 +40,32 @@ export function pointer(node) {
 	};
 }
 
+/**
+ * Changes the page while one picture travels from its old place to its new one.
+ * `before` is the picture now; `after` returns it once `change` has run.
+ */
+export async function morph(before, change, after) {
+	if (!document.startViewTransition || reducedMotion()) return change();
+	before?.style.setProperty('view-transition-name', 'shot');
+	let target;
+	const transition = document.startViewTransition(async () => {
+		before?.style.removeProperty('view-transition-name');
+		await change();
+		target = after?.();
+		target?.style.setProperty('view-transition-name', 'shot');
+	});
+	await transition.finished.catch(() => {});
+	target?.style.removeProperty('view-transition-name');
+}
+
+/** Moves a scroller sideways: smoothly to a neighbour, at once to anything far away. */
+export function scrollToChild(scroller, i, near = true) {
+	const child = scroller?.children[i];
+	if (!child) return;
+	const left = child.offsetLeft - scroller.offsetLeft - (scroller.clientWidth - child.offsetWidth) / 2;
+	scroller.scrollTo({ left, behavior: near && !reducedMotion() ? 'smooth' : 'instant' });
+}
+
 /** Scrolls to a record and marks it for a moment. */
 export function spotlight(id) {
 	const el = document.getElementById(id);
