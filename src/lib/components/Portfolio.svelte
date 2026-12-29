@@ -6,14 +6,14 @@
 	import Icon from './portfolio/Icon.svelte';
 	import Slides from './portfolio/Slides.svelte';
 	import Viewer from './portfolio/Viewer.svelte';
-	import { filterProjects, indexProjects } from '$lib/projects.js';
+	import { filterProjects, platformsOf, indexProjects } from '$lib/projects.js';
 	import { morph, spotlight } from '$lib/motion.js';
 	import { locale, t, pick } from '$lib/i18n.js';
 
 	let { visible = false, projects = [], categories = [] } = $props();
 
 	const all = $derived(indexProjects(projects, categories));
-	const platforms = $derived([...new Set(all.flatMap((p) => p.platforms ?? []))].sort());
+	const platforms = $derived(platformsOf(all));
 
 	let category = $state(null);
 	let platform = $state('');

@@ -21,6 +21,14 @@ export function indexProjects(projects, categories) {
 	});
 }
 
+const PLATFORMS = ['Android', 'iOS', 'Web', 'Terminal', 'Linux', 'Windows'];
+
+/** The platforms in use, in a fixed order; any other name goes last. */
+export function platformsOf(projects) {
+	const used = new Set(projects.flatMap((p) => p.platforms ?? []));
+	return [...PLATFORMS.filter((name) => used.delete(name)), ...[...used].sort()];
+}
+
 export function filterProjects(projects, { category, platform, query }) {
 	const words = fold(query).split(/\s+/).filter(Boolean);
 	return projects.filter(
