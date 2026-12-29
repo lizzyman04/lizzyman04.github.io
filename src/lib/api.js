@@ -1,8 +1,10 @@
+import { dev } from '$app/environment';
 import { env } from '$env/dynamic/public';
 
 // Static SPA has no server, so PUBLIC_API_URL may be unset at runtime — fall
-// back to the production API. Override with PUBLIC_API_URL for local dev.
-export const API_URL = env.PUBLIC_API_URL || 'https://dash.lizzyman04.com';
+// back to the production API. That API rejects calls from localhost, so the dev
+// server proxies /api to it (vite.config.js) and calls stay on the same origin.
+export const API_URL = env.PUBLIC_API_URL || (dev ? '' : 'https://dash.lizzyman04.com');
 
 /** Build an absolute API URL. */
 export function apiUrl(path) {

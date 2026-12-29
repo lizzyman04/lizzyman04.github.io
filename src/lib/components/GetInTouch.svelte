@@ -1,4 +1,6 @@
 <script>
+	import SectionHeading from './SectionHeading.svelte';
+	import { reveal } from '$lib/motion.js';
 	import { subscribe } from '$lib/api.js';
 	import { locale, t } from '$lib/i18n.js';
 
@@ -98,35 +100,43 @@
 </script>
 
 <section class="me-section" id="hire-me" style:display={visible ? 'block' : 'none'}>
-	<div class="section-heading">
-		<h2 class="section-title">{t('ct.title', $locale)}</h2>
-		<p class="section-description">{t('ct.subtitle', $locale)}</p>
-		<div class="animated-bar"></div>
-	</div>
+	<SectionHeading title={t('ct.title', $locale)} subtitle={t('ct.subtitle', $locale)} />
 	<div class="section-inner">
 		<div class="contact-section">
-			<div class="contact-form">
+			<div class="contact-form" use:reveal>
 				<form onsubmit={handleSubmit}>
-					<h4>{t('ct.leaveMessage', $locale)}</h4>
+					<h2>{t('ct.leaveMessage', $locale)}</h2>
 					<div class="form-inner">
-						<input class="form-control form-45-control" type="text" name="name" autocomplete="name" placeholder={t('ct.name', $locale)} required />
-						<input class="form-control form-45-control" type="email" name="email" autocomplete="email" placeholder={t('ct.email', $locale)} required />
-						<input class="form-control form-100-control" type="text" name="subject" placeholder={t('ct.subject', $locale)} required />
-						<textarea class="form-control form-100-control" name="message" placeholder={t('ct.message', $locale)} rows="5" required></textarea>
+						<label class="field form-45-control">
+							<input class="form-control" type="text" name="name" autocomplete="name" placeholder=" " required />
+							<span>{t('ct.name', $locale)}</span>
+						</label>
+						<label class="field form-45-control">
+							<input class="form-control" type="email" name="email" autocomplete="email" placeholder=" " required />
+							<span>{t('ct.email', $locale)}</span>
+						</label>
+						<label class="field form-100-control">
+							<input class="form-control" type="text" name="subject" placeholder=" " required />
+							<span>{t('ct.subject', $locale)}</span>
+						</label>
+						<label class="field form-100-control">
+							<textarea class="form-control" name="message" placeholder=" " rows="5" required></textarea>
+							<span>{t('ct.message', $locale)}</span>
+						</label>
 						<button class="form-submit {btnState}" type="submit" {disabled}>{btnText}</button>
 						<p class="contact-feedback {feedbackState}" aria-live="polite" style:display={feedback ? 'block' : 'none'}>{feedback}</p>
 					</div>
 				</form>
 			</div>
-			<div class="contact-info">
-				<h4>{t('ct.howToFind', $locale)}</h4>
+			<div class="contact-info" use:reveal={120}>
+				<h2>{t('ct.howToFind', $locale)}</h2>
 				<p class="info-desc">{t('ct.howToFindDesc', $locale)}</p>
 				<ul class="info-list">
 					<li>
 						<div class="info-list-inner">
 							<span class="info-icon"><span class="css-icon location-icon"></span></span>
 							<div class="info-details">
-								<h6 class="info-type">{t('ct.location', $locale)}</h6>
+								<h3 class="info-type">{t('ct.location', $locale)}</h3>
 								<span class="info-value">Mutauanha, Muatala, Nampula, Mozambique</span>
 							</div>
 						</div>
@@ -135,7 +145,7 @@
 						<div class="info-list-inner">
 							<span class="info-icon"><span class="css-icon telegram-icon"></span></span>
 							<div class="info-details">
-								<h6 class="info-type">Telegram</h6>
+								<h3 class="info-type">Telegram</h3>
 								<span class="info-value"><a href="https://t.me/lizzyman04" class="telegram-link" target="_blank" rel="noopener">@lizzyman04</a></span>
 							</div>
 						</div>
@@ -144,7 +154,7 @@
 						<div class="info-list-inner">
 							<span class="info-icon"><span class="css-icon tel-icon"></span></span>
 							<div class="info-details">
-								<h6 class="info-type">{t('ct.mobile', $locale)}</h6>
+								<h3 class="info-type">{t('ct.mobile', $locale)}</h3>
 								<span class="info-value"><a href="tel:+258877603501" class="tel-link" target="_blank">+258 87 76 03 501</a></span>
 							</div>
 						</div>
@@ -153,7 +163,7 @@
 						<div class="info-list-inner">
 							<span class="info-icon"><span class="css-icon email-icon"></span></span>
 							<div class="info-details">
-								<h6 class="info-type">{t('ct.email', $locale)}</h6>
+								<h3 class="info-type">{t('ct.email', $locale)}</h3>
 								<span class="info-value"><a href="mailto:{email}" class="email-link">{email}</a></span>
 							</div>
 						</div>
@@ -162,8 +172,8 @@
 			</div>
 		</div>
 
-		<div class="newsletter-section">
-			<h4>{t('nl.title', $locale)}</h4>
+		<div class="newsletter-section" use:reveal>
+			<h2>{t('nl.title', $locale)}</h2>
 			<p class="info-desc">{t('nl.desc', $locale)}</p>
 			<form onsubmit={handleSubscribe} class="newsletter-form">
 				<input
@@ -172,6 +182,7 @@
 					name="email"
 					autocomplete="email"
 					placeholder={t('nl.placeholder', $locale)}
+					aria-label={t('nl.placeholder', $locale)}
 					bind:value={subEmail}
 					required
 				/>
@@ -257,7 +268,7 @@
 		font-size: 16px;
 		font-weight: 500;
 		color: #fff;
-		background-color: #009e66;
+		background-color: var(--action);
 		border: none;
 		border-radius: 30px;
 		transition: all 0.4s ease-in-out;

@@ -49,7 +49,6 @@ const messages = {
 	pt: {
 		'nav.about': 'CURRÍCULO',
 		'nav.portfolio': 'PORTFÓLIO',
-		'nav.introspection': 'INTROSPECÇÃO',
 		'nav.contact': 'CONECTE-ME',
 
 		'cv.title': 'CURRÍCULO',
@@ -68,15 +67,18 @@ const messages = {
 		'cv.education': 'Educação',
 		'cv.experience': 'Experiência',
 		'cv.skills': 'Competências',
-		'cv.skillsDesc': 'O meu nível de conhecimento em algumas ferramentas',
+		'cv.skillsDesc': 'Com o que trabalho. As marcadas a verde mostram onde as apliquei ou estudei.',
+		'sk.all': 'Todas',
+		'sk.proven': 'Com exemplos',
+		'sk.where': (name) => `${name} no meu percurso`,
+		'sk.project': 'Projecto',
+		'sk.experience': 'Experiência',
+		'sk.education': 'Formação',
 
 		'pf.title': 'PORTFÓLIO',
 		'pf.subtitle': 'Alguns dos meus trabalhos',
 		'pf.seeMore': 'Clique-me para apreciar mais das minhas criações 🙃',
 
-		'in.title': 'INTROSPECÇÃO',
-		'in.subtitle': 'Como vejo o mundo',
-		'in.seeMore': 'Clique-me para ver mais das minhas introspecções e momentos de aprendizado 🙃',
 
 		'ct.title': 'CONECTE-ME',
 		'ct.subtitle': 'Vamos conversar?',
@@ -137,7 +139,6 @@ const messages = {
 	en: {
 		'nav.about': 'RÉSUMÉ',
 		'nav.portfolio': 'PORTFOLIO',
-		'nav.introspection': 'INTROSPECTION',
 		'nav.contact': 'CONNECT',
 
 		'cv.title': 'RÉSUMÉ',
@@ -156,15 +157,18 @@ const messages = {
 		'cv.education': 'Education',
 		'cv.experience': 'Experience',
 		'cv.skills': 'Skills',
-		'cv.skillsDesc': 'My level of knowledge in some tools',
+		'cv.skillsDesc': 'What I work with. The ones marked in green show where I applied or studied them.',
+		'sk.all': 'All',
+		'sk.proven': 'With examples',
+		'sk.where': (name) => `${name} in my track record`,
+		'sk.project': 'Project',
+		'sk.experience': 'Experience',
+		'sk.education': 'Education',
 
 		'pf.title': 'PORTFOLIO',
 		'pf.subtitle': 'Some of my works',
 		'pf.seeMore': 'Click me to enjoy more of my creations 🙃',
 
-		'in.title': 'INTROSPECTION',
-		'in.subtitle': 'How I see the world',
-		'in.seeMore': 'Click me to see more of my introspections and learning moments 🙃',
 
 		'ct.title': 'CONNECT',
 		'ct.subtitle': "Let's talk?",
@@ -223,6 +227,9 @@ const messages = {
 		'loader.again': (n) => `Is this your ${n} time here?`
 	}
 };
+
+/** Without accents, which the decorative Monoton font does not have. */
+export const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
 
 /** Translate a static UI key for the given locale. */
 export function t(key, loc = DEFAULT_LOCALE) {
