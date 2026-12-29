@@ -45,3 +45,19 @@ export function imagesOf(project, locale) {
 	if (images.length) return images;
 	return project.image ? [{ src: project.image, thumb: project.image }] : [];
 }
+
+const SOURCES = { 'packagist.org': 'Packagist', 'www.npmjs.com': 'npm', 'github.com': 'GitHub' };
+
+/** The verified figures of a project; one without any gets an empty list. */
+export function figuresOf({ users, downloads }) {
+	const figures = [];
+	if (users) figures.push({ kind: 'users', total: users });
+	if (downloads?.total) figures.push({ kind: 'downloads', ...downloads, source: SOURCES[downloads.url?.split('/')[2]] ?? 'link' });
+	return figures;
+}
+
+/** Products someone is known to use, the ones with figures first. */
+export function productsInUse(projects) {
+	const used = projects.filter((p) => figuresOf(p).length || Object.keys(p.used_by ?? {}).length);
+	return used.sort((a, b) => !figuresOf(a).length - !figuresOf(b).length);
+}
