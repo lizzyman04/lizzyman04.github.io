@@ -11,24 +11,31 @@ export function apiUrl(path) {
 
 /** Public content for the site. Pass SvelteKit's `fetch` for SSR. */
 export async function getContent(fetchFn = fetch) {
-	const res = await fetchFn(apiUrl('/api/content'));
+	// Without a timeout a hung API would leave the visitor on the spinner forever.
+	const res = await fetchFn(apiUrl('/api/content'), { signal: AbortSignal.timeout(20000) });
 	if (!res.ok) throw new Error(`API ${res.status} loading content`);
 	return res.json();
 }
 
 /**
  * Subscribe to the newsletter (double opt-in). Public endpoint.
- * Returns true when accepted; throws on validation/network error.
+ * Returns true when accepted. Otherwise throws an Error whose message is the
+ * i18n key to show, so the UI can follow the active language.
  */
 export async function subscribe(email, { name = null, source = 'site' } = {}) {
-	const res = await fetch(apiUrl('/api/subscribe'), {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-		body: JSON.stringify({ email, name, source })
-	});
+	let res;
+	try {
+		res = await fetch(apiUrl('/api/subscribe'), {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+			body: JSON.stringify({ email, name, source })
+		});
+	} catch {
+		throw new Error('nl.errGeneric');
+	}
 
-	if (res.status === 429) throw new Error('Demasiados pedidos. Tente mais tarde.');
-	const data = await res.json().catch(() => null);
-	if (!res.ok) throw new Error(data?.message || 'Não foi possível subscrever.');
+	if (res.status === 429) throw new Error('nl.errRate');
+	if (res.status === 422) throw new Error('nl.errEmail');
+	if (!res.ok) throw new Error('nl.errGeneric');
 	return true;
 }

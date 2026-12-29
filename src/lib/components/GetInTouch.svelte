@@ -10,7 +10,7 @@
 	let subEmail = $state('');
 	let subHoney = $state(''); // honeypot — bots fill it, humans don't
 	let subPhase = $state('idle'); // idle | wait | success | error
-	let subErr = $state(''); // thrown error message (already localized by api.js)
+	let subErr = $state(''); // i18n key thrown by api.js
 	let subDisabled = $state(false);
 
 	let subBtn = $derived(
@@ -24,7 +24,7 @@
 	);
 	let subState = $derived(subPhase === 'idle' ? '' : subPhase);
 	let subMsg = $derived(
-		subPhase === 'success' ? t('nl.success', $locale) : subPhase === 'error' ? subErr : ''
+		subPhase === 'success' ? t('nl.success', $locale) : subPhase === 'error' ? t(subErr, $locale) : ''
 	);
 
 	async function handleSubscribe(event) {
@@ -154,7 +154,7 @@
 							<span class="info-icon"><span class="css-icon email-icon"></span></span>
 							<div class="info-details">
 								<h6 class="info-type">{t('ct.email', $locale)}</h6>
-								<span class="info-value"><a href="mailto:admin@tudocomlizzyman.com" class="email-link">admin@tudocomlizzyman.com</a></span>
+								<span class="info-value"><a href="mailto:{email}" class="email-link">{email}</a></span>
 							</div>
 						</div>
 					</li>

@@ -29,13 +29,15 @@ export function setLocale(value) {
 
 /**
  * Resolve a value that may be a per-locale map ({pt, en}) to the active locale,
- * falling back to pt then any available value. Plain strings/arrays pass through.
+ * falling back to pt then any available value. Blank translations count as missing. Plain strings/arrays pass through.
  */
 export function pick(value, loc = DEFAULT_LOCALE) {
 	if (value && typeof value === 'object' && !Array.isArray(value)) {
 		const isLocaleMap = LOCALES.some((l) => l in value);
 		if (isLocaleMap) {
-			return value[loc] ?? value[DEFAULT_LOCALE] ?? Object.values(value)[0] ?? '';
+			return (
+				[value[loc], value[DEFAULT_LOCALE], ...Object.values(value)].find((v) => v?.length) ?? ''
+			);
 		}
 	}
 	return value;
@@ -103,6 +105,20 @@ const messages = {
 		'nl.subscribed': 'Subscrito!',
 		'nl.retry': 'Tente novamente',
 		'nl.success': 'Verifique o seu email para confirmar a subscrição.',
+		'nl.errRate': 'Demasiados pedidos. Tente mais tarde.',
+		'nl.errEmail': 'Verifique o endereço de email.',
+		'nl.errGeneric': 'Não foi possível subscrever. Tente novamente.',
+
+		'nav.open': 'Abrir menu',
+		'nav.close': 'Fechar menu',
+		'nav.home': 'Voltar ao início',
+
+		'err.title': 'O conteúdo não carregou',
+		'err.desc': 'O servidor que alimenta esta página não respondeu. Tente de novo ou encontre-me por aqui:',
+		'err.retry': 'Tentar novamente',
+		'err.notFound': 'Página não encontrada',
+		'err.notFoundDesc': 'Este endereço não existe.',
+		'err.home': 'Voltar ao início',
 
 		'sg.fab': 'Jogar Simon',
 		'sg.hint': 'Que tal um jogo rápido enquanto está por aqui? 🎮',
@@ -177,6 +193,20 @@ const messages = {
 		'nl.subscribed': 'Subscribed!',
 		'nl.retry': 'Try again',
 		'nl.success': 'Check your email to confirm your subscription.',
+		'nl.errRate': 'Too many requests. Try again later.',
+		'nl.errEmail': 'Please check the email address.',
+		'nl.errGeneric': 'Could not subscribe. Please try again.',
+
+		'nav.open': 'Open menu',
+		'nav.close': 'Close menu',
+		'nav.home': 'Back to start',
+
+		'err.title': 'The content did not load',
+		'err.desc': 'The server behind this page did not respond. Try again, or find me here:',
+		'err.retry': 'Try again',
+		'err.notFound': 'Page not found',
+		'err.notFoundDesc': 'This address does not exist.',
+		'err.home': 'Back to start',
 
 		'sg.fab': 'Play Simon',
 		'sg.hint': 'Fancy a quick game while you are here? 🎮',
