@@ -19,15 +19,15 @@
 </script>
 
 <div class="project-stage" class:portrait class:fan>
-	{#if images.length && !failed.includes(images[main].src)}
-		<img class="project-glow" src={images[main].thumb} alt="" loading="lazy" draggable="false" />
-	{:else}
+	{#if portrait && !fan}
+		<img class="stage-glow" src={images[main].thumb} alt="" loading="lazy" draggable="false" />
+	{:else if !images.length || failed.includes(images[main].src)}
 		<p class="stage-empty" aria-hidden="true">{title}</p>
 	{/if}
 
 	{#each fan ? images.slice(0, 3) : images.slice(main, main + 1) as image, i (image.src)}
 		{@const at = fan ? i : main}
-		<button type="button" class="shot" data-shot={at} style:--i={fan ? i - (Math.min(3, images.length) - 1) / 2 : 0} aria-label="{t('pf.zoom', $locale)}: {title}, {at + 1}/{images.length}" onclick={(e) => onOpen(at, e.currentTarget)}>
+		<button type="button" class="shot" data-shot={at} aria-label="{t('pf.zoom', $locale)}: {title}, {at + 1}/{images.length}" onclick={(e) => onOpen(at, e.currentTarget)}>
 			<Picture {image} sizes={portrait ? '320px' : '(max-width: 860px) 90vw, 620px'} onsize={(w, h) => at === 0 && (measured = h > w)} onfail={() => failed.push(image.src)} />
 		</button>
 	{/each}

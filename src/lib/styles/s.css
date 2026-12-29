@@ -304,14 +304,41 @@
 /* Education and experience */
 .timelines {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: 56px clamp(32px, 5vw, 72px);
+    gap: clamp(56px, 7vw, 88px);
+}
+
+/* One above the other, so a long list never leaves an empty column beside a short one */
+.timeline {
+    display: grid;
+    gap: 24px clamp(32px, 5vw, 72px);
 }
 
 .timeline h3 {
-    margin-bottom: 24px;
     font-size: 1.5rem;
     font-weight: 600;
+}
+
+@media (min-width: 900px) {
+    .timeline {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .timeline h3 {
+        position: sticky;
+        top: 110px;
+        align-self: start;
+        padding-top: 18px;
+    }
+
+    .timeline ol > li {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        column-gap: 24px;
+    }
+
+    .timeline ol > li > .dates {
+        padding-top: 5px;
+    }
 }
 
 .timeline ol {
@@ -958,8 +985,9 @@
 
 .project-stage {
     position: relative;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: clamp(300px, 100dvh - 550px, 460px); /* leaves the thumbnails on screen */
     overflow: hidden;
@@ -967,80 +995,70 @@
     background: var(--surface);
 }
 
-/* The stage takes its light from the project's own picture */
-.project-glow {
-    position: absolute;
-    inset: -20%;
-    width: 140%;
-    height: 140%;
-    object-fit: cover;
-    filter: blur(56px) saturate(1.3) brightness(.4);
-}
-
+/* Pictures fill the stage; the whole picture is one click away in the viewer */
 .shot {
-    grid-area: 1 / 1;
     position: relative;
-    width: 84%;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
     padding: 0;
     overflow: hidden;
     border: 0;
-    border-radius: 12px;
     background: none;
-    box-shadow: 0 24px 50px rgb(0 0 0 / .45);
-    transition: transform .7s var(--ease), box-shadow .7s var(--ease);
-}
-
-.project-stage:not(.portrait) .shot {
-    width: auto;
-    height: 84%;
-    max-width: 90%;
 }
 
 .shot img {
-    width: auto;
-    max-width: 100%;
+    width: 100%;
     height: 100%;
-    aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
+    transition: opacity .5s ease, transform .9s var(--ease);
 }
 
-.shot:hover {
+.shot:hover img {
     transform: scale(1.03);
 }
 
-.shot:focus-visible,
 .project-links a:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 3px;
 }
 
-/* Several pictures are held like a hand of cards that opens on the current slide */
-.portrait .shot {
-    width: auto;
-    height: 84%;
-    border-radius: 14px;
+.shot:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
 }
 
+/* Phone screens stand side by side, edge to edge; the one under the pointer widens */
 .fan .shot {
-    z-index: calc(3 - max(var(--i), -1 * var(--i)));
-    transform: translateX(calc(var(--i) * 22%)) rotate(calc(var(--i) * 3deg));
+    transition: flex-grow .7s var(--ease);
 }
 
-.portrait .shot img {
+.fan .shot:hover,
+.fan .shot:focus-visible {
+    flex-grow: 1.35;
+}
+
+.fan .shot:hover img {
+    transform: none;
+}
+
+/* A single phone screen would lose too much if stretched, so its own colours surround it */
+.stage-glow {
+    position: absolute;
+    inset: -20%;
+    width: 140%;
+    height: 140%;
+    object-fit: cover;
+    filter: blur(50px) saturate(1.2) brightness(.6);
+}
+
+.portrait:not(.fan) .shot {
+    flex: 0 0 auto;
+}
+
+.portrait:not(.fan) .shot img {
     width: auto;
-    height: 100%;
-    aspect-ratio: 9 / 16;
-}
-
-.current .fan .shot {
-    transform: translate(calc(var(--i) * 76%), calc(max(var(--i), -1 * var(--i)) * 4%)) rotate(calc(var(--i) * 7deg));
-}
-
-.current .fan .shot:hover,
-.current .fan .shot:focus-visible {
-    z-index: 5;
-    transform: translate(calc(var(--i) * 80%), -2%) scale(1.05);
 }
 
 .stage-empty {
@@ -1072,19 +1090,27 @@
     background: var(--action);
 }
 
-/* With thumbnails below, the picture makes room for them */
-.project-stage.project-stage:has(.stage-thumbs) .shot {
-    height: 72%;
-    margin-bottom: 52px;
+/* A shade under the thumbnails keeps them apart from the picture */
+.project-stage:has(.stage-thumbs)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 96px;
+    background: linear-gradient(transparent, rgb(0 0 0 / .7));
+    pointer-events: none;
 }
 
 .stage-thumbs {
+    right: 14px;
+    left: 14px;
     display: flex;
+    justify-content: center;
     gap: 8px;
 }
 
 .stage-thumbs button {
-    width: 60px;
+    flex: 0 1 60px;
+    min-width: 0;
     height: 40px;
     padding: 0;
     overflow: hidden;
