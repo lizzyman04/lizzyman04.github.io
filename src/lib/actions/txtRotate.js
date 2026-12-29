@@ -5,12 +5,17 @@ export function txtRotate(node, { words, period = 2000 }) {
 	let isDeleting = false;
 	let timer;
 
+	const wrap = document.createElement('span');
+	wrap.className = 'wrap';
+	node.replaceChildren(wrap);
+	if (!words?.length) return;
+
 	function tick() {
 		const i = loopNum % words.length;
 		const fullTxt = words[i];
 		txt = isDeleting ? fullTxt.substring(0, txt.length - 1) : fullTxt.substring(0, txt.length + 1);
 
-		node.innerHTML = `<span class="wrap">${txt}</span>`;
+		wrap.textContent = txt;
 
 		let delta = 200 - Math.random() * 100;
 		delta = isDeleting ? delta / 2 : delta;

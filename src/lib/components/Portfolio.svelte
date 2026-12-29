@@ -14,7 +14,7 @@
 		<div class="portfolio-container">
 			{#each projects as p}
 				<div class="portfolio-item">
-					<div class="portfolio-image"><img src={p.image} alt="{pick(p.title, $locale)} project" /></div>
+					<div class="portfolio-image"><img loading="lazy" src={p.image} alt="{pick(p.title, $locale)} project" /></div>
 					<div class="portfolio-text">
 						<h2>{pick(p.title, $locale)}</h2>
 						<p>{pick(p.description, $locale)}</p>
@@ -23,7 +23,7 @@
 						</ul>
 						<div class="portfolio-buttons">
 							{#each Object.entries(p.options ?? {}) as [label, link]}
-								<a href={link} target="_blank" rel="noopener"><button><span>{label}</span></button></a>
+								<a href={link} target="_blank" rel="noopener"><button tabindex="-1"><span>{label}</span></button></a>
 							{/each}
 							{#if (pick(p.notices, $locale) ?? []).length > 0}
 								<div class="portfolio-notices">

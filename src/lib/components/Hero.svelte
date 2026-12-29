@@ -36,10 +36,10 @@
 		{/if}
 	</div>
 	<div class="social-media-links">
-		<a href="https://github.com/lizzyman04" class="github-link"><span class="css-icon github-icon"></span></a>
-		<a href="https://www.linkedin.com/in/lizzyman04" class="linkedin-link" target="_blank"><span class="css-icon linkedin-icon"></span></a>
-		<a href="https://tudocomlizzyman.com" class="blog-link"><span class="css-icon blog-icon"></span></a>
-		<a href="https://www.instagram.com/lizzyman04" class="instagram-link" target="_blank"><span class="css-icon instagram-icon"></span></a>
+		<a href="https://github.com/lizzyman04" class="github-link" aria-label="GitHub"><span class="css-icon github-icon"></span></a>
+		<a href="https://www.linkedin.com/in/lizzyman04" class="linkedin-link" aria-label="LinkedIn" target="_blank"><span class="css-icon linkedin-icon"></span></a>
+		<a href="https://tudocomlizzyman.com" class="blog-link" aria-label="Blog"><span class="css-icon blog-icon"></span></a>
+		<a href="https://www.instagram.com/lizzyman04" class="instagram-link" aria-label="Instagram" target="_blank"><span class="css-icon instagram-icon"></span></a>
 	</div>
 	<div class="hi-container">
 		<div class="hi">
@@ -51,9 +51,9 @@
 		</div>
 	</div>
 	<div class="contact-links">
-		<a href="mailto:admin@tudocomlizzyman.com" class="email-link"><span class="css-icon email-icon"></span></a>
-		<a href="https://t.me/lizzyman04" class="telegram-link" target="_blank"><span class="css-icon telegram-icon"></span></a>
-		<a href="https://wa.me/+258877603501" class="whatsapp-link" target="_blank"><span class="css-icon whatsapp-icon"></span></a>
-		<a href="tel:+258877603501" class="tel-link" target="_blank"><span class="css-icon tel-icon"></span></a>
+		<a href="mailto:admin@tudocomlizzyman.com" class="email-link" aria-label="Email"><span class="css-icon email-icon"></span></a>
+		<a href="https://t.me/lizzyman04" class="telegram-link" aria-label="Telegram" target="_blank"><span class="css-icon telegram-icon"></span></a>
+		<a href="https://wa.me/+258877603501" class="whatsapp-link" aria-label="WhatsApp" target="_blank"><span class="css-icon whatsapp-icon"></span></a>
+		<a href="tel:+258877603501" class="tel-link" aria-label="Telefone / Phone" target="_blank"><span class="css-icon tel-icon"></span></a>
 	</div>
 </section>
