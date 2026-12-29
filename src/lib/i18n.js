@@ -36,7 +36,7 @@ export function pick(value, loc = DEFAULT_LOCALE) {
 		const isLocaleMap = LOCALES.some((l) => l in value);
 		if (isLocaleMap) {
 			return (
-				[value[loc], value[DEFAULT_LOCALE], ...Object.values(value)].find((v) => v?.length) ?? ''
+				[value[loc], value[DEFAULT_LOCALE], ...Object.values(value)].find((v) => v && Object.keys(v).length) ?? ''
 			);
 		}
 	}

@@ -11,8 +11,8 @@
 			...group,
 			skills: group.skills.map((s) => ({
 				id: s.id,
-				...splitName(s.name),
-				evidence: findEvidence(s.name, { projects, experience, education })
+				...splitName(pick(s.name, $locale)),
+				evidence: findEvidence(pick(s.name, 'pt'), { projects, experience, education })
 			}))
 		}))
 	);
@@ -64,7 +64,7 @@
 								<li>
 									<button type="button" onclick={() => onShow(type, record.id)}>
 										<span>{t(`sk.${type}`, $locale)}</span>
-										<strong>{pick(type === 'project' ? record.title : record.carrer, $locale)}</strong>
+										<strong>{pick(record.title, $locale)}</strong>
 										<span class="arrow" aria-hidden="true">→</span>
 									</button>
 								</li>
