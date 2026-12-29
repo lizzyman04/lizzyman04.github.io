@@ -1,4 +1,6 @@
 <script>
+	import { onMount } from 'svelte';
+
 	// Self-hosted fonts (replaces render-blocking Google Fonts)
 	import '@fontsource/poppins/300.css';
 	import '@fontsource/poppins/400.css';
@@ -14,6 +16,9 @@
 	import '$lib/styles/s.css';
 
 	let { children } = $props();
+
+	// Mounts once the first load settles, whether it succeeded or failed.
+	onMount(() => document.getElementById('boot')?.remove());
 </script>
 
 {@render children()}

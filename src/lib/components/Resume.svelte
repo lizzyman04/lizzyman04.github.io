@@ -42,7 +42,7 @@
 							<p>{profile.name}</p>
 						</div>
 						<div class="s-info"><span>{t('cv.age', $locale)}:</span>
-							<p>{profile.age} {t('cv.years', $locale)}</p>
+							<p>{#if profile.age != null}{profile.age} {t('cv.years', $locale)}{/if}</p>
 						</div>
 					</div>
 					<div class="row l-row">
@@ -57,15 +57,15 @@
 				<div class="link-content">
 					{#if profile.cv_link}
 						<a href={profile.cv_link} target="_blank" rel="noopener">
-							<button class="content-download">{t('cv.download', $locale)}</button>
+							<button class="content-download" tabindex="-1">{t('cv.download', $locale)}</button>
 						</a>
 					{/if}
 					<ul class="content-follow">
-						<li><a href="https://github.com/lizzyman04" class="github-link"><span class="css-icon github-icon"></span></a></li>
-						<li><a href="https://www.linkedin.com/in/lizzyman04" class="linkedin-link" target="_blank"><span class="css-icon linkedin-icon"></span></a></li>
-						<li><a href="https://tudocomlizzyman.com" class="blog-link"><span class="css-icon blog-icon"></span></a></li>
-						<li><a href="https://www.instagram.com/lizzyman04" class="instagram-link" target="_blank"><span class="css-icon instagram-icon"></span></a></li>
-						<li><a href="https://wa.me/+258877603501" class="whatsapp-link" target="_blank"><span class="css-icon whatsapp-icon"></span></a></li>
+						<li><a href="https://github.com/lizzyman04" class="github-link" aria-label="GitHub"><span class="css-icon github-icon"></span></a></li>
+						<li><a href="https://www.linkedin.com/in/lizzyman04" class="linkedin-link" aria-label="LinkedIn" target="_blank"><span class="css-icon linkedin-icon"></span></a></li>
+						<li><a href="https://tudocomlizzyman.com" class="blog-link" aria-label="Blog"><span class="css-icon blog-icon"></span></a></li>
+						<li><a href="https://www.instagram.com/lizzyman04" class="instagram-link" aria-label="Instagram" target="_blank"><span class="css-icon instagram-icon"></span></a></li>
+						<li><a href="https://wa.me/+258877603501" class="whatsapp-link" aria-label="WhatsApp" target="_blank"><span class="css-icon whatsapp-icon"></span></a></li>
 					</ul>
 				</div>
 			</div>
@@ -79,7 +79,7 @@
 			<div class="abilities-content" id="abilities">
 				{#each abilities as a}
 					<div class="ability">
-						<div class="ability-img"><img src={a.image} alt={pick(a.title, $locale)} /></div>
+						<div class="ability-img"><img loading="lazy" src={a.image} alt={pick(a.title, $locale)} /></div>
 						<div class="ability-description">
 							<h2>{pick(a.title, $locale)}</h2>
 							<p>{pick(a.description, $locale)}</p>
@@ -134,9 +134,9 @@
 			<div class="skills-content" id="skills">
 				{#each skills as cat}
 					<div class="skill-category" class:open={openCategory === cat.id}>
-						<div class="skill-category-header" onclick={() => toggle(cat.id)} role="button" tabindex="0">
+						<button type="button" class="skill-category-header" onclick={() => toggle(cat.id)} aria-expanded={openCategory === cat.id}>
 							{pick(cat.name, $locale)} <span class="toggle-sign"></span>
-						</div>
+						</button>
 						{#if openCategory === cat.id}
 							<div class="skill-list" transition:slide={{ duration: 400 }} style="padding-top:20px;padding-bottom:20px;">
 								{#each cat.skills as s}
@@ -157,3 +157,12 @@
 		</div>
 	</div>
 </section>
+
+<style>
+	.skill-category-header {
+		width: 100%;
+		border: 0;
+		font: inherit;
+		letter-spacing: inherit;
+	}
+</style>

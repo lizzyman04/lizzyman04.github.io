@@ -67,7 +67,7 @@
 	<Hero visible={active === 'home'} hero={c.hero} />
 	<Resume
 		visible={active === 'about-me'}
-		profile={c.profile}
+		profile={c.profile ?? {}}
 		abilities={c.abilities}
 		education={c.education}
 		experience={c.experience}

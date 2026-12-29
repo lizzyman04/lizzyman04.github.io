@@ -16,7 +16,7 @@
 				<div class="introspection-item">
 					<div class="introspection-card">
 						<a class="introspection-image-link" href={d.link} target="_blank" rel="noopener">
-							<img class="introspection-image" src={d.image} alt="{pick(d.title, $locale)} post" />
+							<img loading="lazy" class="introspection-image" src={d.image} alt="{pick(d.title, $locale)} post" />
 							<span class="introspection-date">{d.date}</span>
 						</a>
 						<div class="introspection-content">

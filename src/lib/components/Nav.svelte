@@ -11,24 +11,26 @@
 	];
 </script>
 
+<svelte:window onkeydown={(e) => menuOpen && e.key === 'Escape' && onClose()} />
+
 <!-- Hamburger -->
 <header>
-	<div class="bar" onclick={onOpen} role="button" tabindex="0" aria-label="Abrir menu">
+	<button type="button" class="bar" onclick={onOpen} aria-label={t('nav.open', $locale)} aria-expanded={menuOpen}>
 		<span class="first-span"></span>
 		<span class="second-span"></span>
 		<span class="third-span"></span>
-	</div>
+	</button>
 </header>
 
-<!-- Fullscreen overlay menu -->
-<div class="header" class:open={menuOpen}>
-	<div class="logo" onclick={onHome} role="button" tabindex="0" aria-label="Voltar ao início">
+<!-- Fullscreen overlay menu; inert while off-screen so Tab skips it -->
+<div class="header" class:open={menuOpen} inert={!menuOpen}>
+	<button type="button" class="logo" onclick={onHome} aria-label={t('nav.home', $locale)}>
 		<img src="/img/favicon.ico" alt="" />
-	</div>
-	<div class="x-bar" onclick={onClose} role="button" tabindex="0" aria-label="Fechar menu">
+	</button>
+	<button type="button" class="x-bar" onclick={onClose} aria-label={t('nav.close', $locale)}>
 		<span class="x-first-span"></span>
 		<span class="x-second-span"></span>
-	</div>
+	</button>
 	<div class="nav-me">
 		{#each items as item}
 			<button data-text={t(item.key, $locale)} onclick={() => onSelect(item.id)}>{t(item.key, $locale)}</button>
@@ -37,6 +39,12 @@
 </div>
 
 <style>
+	.bar,
+	.logo,
+	.x-bar {
+		border: 0;
+		background: none;
+	}
 	.header.open {
 		transform: translateY(0);
 	}
