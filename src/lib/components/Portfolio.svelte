@@ -3,10 +3,11 @@
 	import { replaceState } from '$app/navigation';
 	import SectionHeading from './SectionHeading.svelte';
 	import Grid from './portfolio/Grid.svelte';
+	import InUse from './portfolio/InUse.svelte';
 	import Icon from './portfolio/Icon.svelte';
 	import Slides from './portfolio/Slides.svelte';
 	import Viewer from './portfolio/Viewer.svelte';
-	import { filterProjects, platformsOf, indexProjects } from '$lib/projects.js';
+	import { filterProjects, platformsOf, indexProjects, productsInUse } from '$lib/projects.js';
 	import { morph, spotlight } from '$lib/motion.js';
 	import { locale, t, pick } from '$lib/i18n.js';
 
@@ -14,6 +15,7 @@
 
 	const all = $derived(indexProjects(projects, categories));
 	const platforms = $derived(platformsOf(all));
+	const inUse = $derived(productsInUse(all));
 
 	let category = $state(null);
 	let platform = $state('');
@@ -132,6 +134,8 @@
 				<Slides projects={found} bind:currentId={() => currentId, (id) => (chosenId = id)} {visible} onOpen={(p, i, el) => viewer.open(p, i, el)} />
 			{/if}
 		</div>
+
+		{#if inUse.length}<InUse projects={inUse} onShow={show} />{/if}
 
 		<div class="portfolio-see-more">
 			<a href="https://github.com/lizzyman04?tab=repositories" class="see-more-link" target="_blank" rel="noopener">{t('pf.seeMore', $locale)}</a>

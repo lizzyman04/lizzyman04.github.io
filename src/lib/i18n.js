@@ -99,6 +99,11 @@ const messages = {
 		'pf.none': 'Nenhum projecto corresponde à procura.',
 		'pf.clear': 'Limpar filtros',
 		'sk.more': (n) => `Ver os ${n} projectos`,
+		'use.title': 'Produtos em uso',
+		'use.subtitle': 'Quem já os usa, com números que se podem confirmar',
+		'use.by': 'Usado por',
+		'use.users': (n) => (n === 1 ? 'utilizador' : 'utilizadores'),
+		'use.downloads': (n) => (n === 1 ? 'download' : 'downloads'),
 		'pf.seeMore': 'Clique-me para apreciar mais das minhas criações 🙃',
 
 
@@ -211,6 +216,11 @@ const messages = {
 		'pf.none': 'No project matches your search.',
 		'pf.clear': 'Clear filters',
 		'sk.more': (n) => `See all ${n} projects`,
+		'use.title': 'Products in use',
+		'use.subtitle': 'Who already uses them, with figures you can check',
+		'use.by': 'Used by',
+		'use.users': (n) => (n === 1 ? 'user' : 'users'),
+		'use.downloads': (n) => (n === 1 ? 'download' : 'downloads'),
 		'pf.seeMore': 'Click me to enjoy more of my creations 🙃',
 
 
