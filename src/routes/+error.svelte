@@ -19,7 +19,7 @@
 	<nav aria-label={t('nav.contact', $locale)}>
 		<a href="https://github.com/lizzyman04">GitHub</a>
 		<a href="https://tudocomlizzyman.com">Blog</a>
-		<a href="mailto:admin@tudocomlizzyman.com">Email</a>
+		<a href="mailto:admin@lizzyman04.com">Email</a>
 	</nav>
 </main>
 
