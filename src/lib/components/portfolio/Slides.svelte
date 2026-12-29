@@ -1,3 +1,8 @@
+<script module>
+	// Kept while the visitor moves between projects and views
+	let detailsOpen = $state(true);
+</script>
+
 <script>
 	import { onMount, tick } from 'svelte';
 	import Details from './Details.svelte';
@@ -121,7 +126,10 @@
 							{#each Object.entries(pick(p.options, $locale) || {}) as [label, link]}
 								<a href={link} target="_blank" rel="noopener" draggable="false">{label}</a>
 							{/each}
-							{#each pick(p.notices, $locale) || [] as notice}<p class="project-notice">{notice}</p>{/each}
+							{#each pick(p.notices, $locale) || [] as notice}<p class="project-notice"><Icon name="lock" />{notice}</p>{/each}
+							<button type="button" class="details-toggle" aria-expanded={detailsOpen} aria-controls="project-details" onclick={() => (detailsOpen = !detailsOpen)}>
+								{t('pd.title', $locale)}<Icon name="chevron" />
+							</button>
 						</div>
 					</div>
 				{/if}
@@ -129,7 +137,7 @@
 		{/each}
 	</div>
 
-	<Details project={projects[index]} />
+	<Details project={projects[index]} open={detailsOpen} />
 
 	{#if projects.length > 1}
 		<div class="showcase-nav">

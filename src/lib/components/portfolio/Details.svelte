@@ -1,14 +1,8 @@
-<script module>
-	// Kept while the visitor moves between projects and views
-	let open = $state(true);
-</script>
-
 <script>
-	import Icon from './Icon.svelte';
 	import { sourceOf } from '$lib/projects.js';
 	import { locale, t, pick } from '$lib/i18n.js';
 
-	let { project } = $props();
+	let { project, open } = $props();
 
 	let height = $state(0);
 	const clients = $derived(Object.entries(project.used_by ?? {}));
@@ -34,11 +28,8 @@
 
 <!-- Everything known about the project on screen, one project at a time -->
 <section class="details" class:open aria-label="{t('pd.title', $locale)}: {pick(project.title, $locale)}">
-	<button type="button" class="details-toggle" aria-expanded={open} aria-controls="project-details" onclick={() => (open = !open)}>
-		{t(open ? 'pd.hide' : 'pd.show', $locale)}<Icon name="chevron" />
-	</button>
 	<div class="details-fold" id="project-details" style:height="{open ? height : 0}px" inert={!open}>
-		<div bind:clientHeight={height}>
+		<div class="details-body" bind:clientHeight={height}>
 			{#key project.id}
 				<dl>
 					{#if clients.length}

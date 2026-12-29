@@ -955,7 +955,8 @@
 }
 
 .showcase-track.dragging .shot,
-.showcase-track.dragging a {
+.showcase-track.dragging a,
+.showcase-track.dragging button {
     pointer-events: none;
 }
 
@@ -1019,7 +1020,7 @@
     transform: scale(1.03);
 }
 
-.project-links a:focus-visible {
+.project-links :focus-visible {
     outline: 3px solid #fff;
     outline-offset: 3px;
 }
@@ -1177,18 +1178,27 @@
 
 .project-links {
     display: flex;
-    margin-top: 28px;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
+    margin-top: 28px;
 }
 
-.project-links a {
-    padding: 11px 22px;
+.project-links > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 22px;
     border: 1.5px solid var(--section-alt-color);
     border-radius: 99px;
     color: #fff;
-    font-size: 15px;
-    font-weight: 500;
+    font: 500 15px/1.4 'Poppins', sans-serif;
+    text-align: center;
+}
+
+.project-links a {
     text-decoration: none;
     background: linear-gradient(var(--action), var(--action)) no-repeat left / 0 100%;
     transition: background-size .5s var(--ease);
@@ -1198,44 +1208,40 @@
     background-size: 100% 100%;
 }
 
-.project-notice {
-    color: #ff6f94;
-    font-weight: 500;
+.project-links svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
 }
 
-/* Details of the project on screen, folding away between the slide and its thumbnails */
-.details {
-    margin-top: clamp(20px, 2.6vw, 30px);
-    border-top: 1px solid var(--line);
+/* A statement, not a button */
+.project-links .project-notice {
+    border-color: transparent;
+    background: rgb(255 111 148 / .12);
+    color: #ff8fab;
 }
 
-.details-toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 0 6px;
-    border: 0;
+.project-links .details-toggle {
+    padding-right: 16px;
+    border-color: rgb(255 255 255 / .25);
     background: none;
-    color: var(--lucky-grey-color);
-    font: 500 14px 'Poppins', sans-serif;
-    transition: color .3s ease;
+    transition: background-color .3s ease, border-color .3s ease;
 }
 
-.details-toggle:hover {
-    color: #fff;
+.project-links .details-toggle:hover,
+.project-links .details-toggle[aria-expanded='true'] {
+    background: rgb(255 255 255 / .1);
 }
 
 .details-toggle svg {
-    width: 16px;
-    height: 16px;
     transition: transform .5s var(--ease);
 }
 
-.details.open .details-toggle svg {
+.details-toggle[aria-expanded='true'] svg {
     transform: rotate(180deg);
 }
 
+/* Details of the project on screen, folding away between the slide and its thumbnails */
 .details-fold {
     overflow: hidden;
     opacity: 0;
@@ -1246,11 +1252,17 @@
     opacity: 1;
 }
 
+.details-body {
+    display: flow-root;
+}
+
 .details dl {
     display: flex;
     flex-wrap: wrap;
     gap: 18px clamp(32px, 4.5vw, 64px);
-    padding: 6px 0 4px;
+    margin-top: clamp(20px, 2.6vw, 30px);
+    padding: 22px 0 4px;
+    border-top: 1px solid var(--line);
 }
 
 .details dt {
@@ -1373,6 +1385,14 @@
     .project-stage {
         height: auto;
         aspect-ratio: 16 / 11;
+    }
+
+    .project-links > * {
+        flex: 1 1 auto;
+    }
+
+    .project-links .project-notice {
+        flex-basis: 100%;
     }
 
     .showcase-nav .round {
