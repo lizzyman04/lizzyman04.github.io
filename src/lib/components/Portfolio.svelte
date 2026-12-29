@@ -1,38 +1,34 @@
 <script>
+	import SectionHeading from './SectionHeading.svelte';
+	import { pointer, reveal } from '$lib/motion.js';
 	import { locale, t, pick } from '$lib/i18n.js';
 
 	let { visible = false, projects = [] } = $props();
 </script>
 
 <section class="me-section" id="portfolio" style:display={visible ? 'block' : 'none'}>
-	<div class="section-heading">
-		<h2 class="section-title">{t('pf.title', $locale)}</h2>
-		<p class="section-description">{t('pf.subtitle', $locale)}</p>
-		<div class="animated-bar"></div>
-	</div>
+	<SectionHeading title={t('pf.title', $locale)} subtitle={t('pf.subtitle', $locale)} />
 	<div class="section-inner">
 		<div class="portfolio-container">
-			{#each projects as p}
-				<div class="portfolio-item">
-					<div class="portfolio-image"><img loading="lazy" src={p.image} alt="{pick(p.title, $locale)} project" /></div>
-					<div class="portfolio-text">
+			{#each projects as p (p.id)}
+				{@const notices = pick(p.notices, $locale) ?? []}
+				<article class="project" id="project-{p.id}" tabindex="-1" use:reveal use:pointer>
+					<div class="project-image"><img loading="lazy" src={p.image} alt="" /></div>
+					<div class="project-text">
+						<p class="project-category">{pick(p.category, $locale)}</p>
 						<h2>{pick(p.title, $locale)}</h2>
 						<p>{pick(p.description, $locale)}</p>
-						<ul class="portfolio-tech">
+						<ul class="project-tech">
 							{#each p.technologies ?? [] as tech}<li>{tech}</li>{/each}
 						</ul>
-						<div class="portfolio-buttons">
+						<div class="project-links">
 							{#each Object.entries(p.options ?? {}) as [label, link]}
-								<a href={link} target="_blank" rel="noopener"><button tabindex="-1"><span>{label}</span></button></a>
+								<a href={link} target="_blank" rel="noopener">{label}</a>
 							{/each}
-							{#if (pick(p.notices, $locale) ?? []).length > 0}
-								<div class="portfolio-notices">
-									{#each pick(p.notices, $locale) as notice}<p>{notice}</p>{/each}
-								</div>
-							{/if}
+							{#each notices as notice}<p class="project-notice">{notice}</p>{/each}
 						</div>
 					</div>
-				</div>
+				</article>
 			{/each}
 		</div>
 		<div class="portfolio-see-more">

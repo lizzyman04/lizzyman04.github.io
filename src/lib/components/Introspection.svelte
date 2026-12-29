@@ -1,32 +1,24 @@
 <script>
+	import SectionHeading from './SectionHeading.svelte';
+	import { reveal } from '$lib/motion.js';
 	import { locale, t, pick } from '$lib/i18n.js';
 
 	let { visible = false, introspections = [] } = $props();
 </script>
 
 <section class="me-section" id="introspection" style:display={visible ? 'block' : 'none'}>
-	<div class="section-heading">
-		<h2 class="section-title">{t('in.title', $locale)}</h2>
-		<p class="section-description">{t('in.subtitle', $locale)}</p>
-		<div class="animated-bar"></div>
-	</div>
+	<SectionHeading title={t('in.title', $locale)} subtitle={t('in.subtitle', $locale)} />
 	<div class="section-inner">
 		<div class="introspection-container">
-			{#each introspections as d}
-				<div class="introspection-item">
-					<div class="introspection-card">
-						<a class="introspection-image-link" href={d.link} target="_blank" rel="noopener">
-							<img loading="lazy" class="introspection-image" src={d.image} alt="{pick(d.title, $locale)} post" />
-							<span class="introspection-date">{d.date}</span>
-						</a>
-						<div class="introspection-content">
-							<a class="introspection-title-link" href={d.link} target="_blank" rel="noopener">
-								<h5 class="introspection-title">{pick(d.title, $locale)}</h5>
-							</a>
-							<p class="introspection-description">{pick(d.description, $locale)}</p>
-						</div>
+			{#each introspections as d, i}
+				<article class="introspection" use:reveal={i * 90}>
+					<div class="introspection-image">
+						<img loading="lazy" src={d.image} alt="" />
+						<span class="introspection-date">{d.date}</span>
 					</div>
-				</div>
+					<h2><a href={d.link} target="_blank" rel="noopener">{pick(d.title, $locale)}</a></h2>
+					<p>{pick(d.description, $locale)}</p>
+				</article>
 			{/each}
 		</div>
 		<div class="introspection-see-more">

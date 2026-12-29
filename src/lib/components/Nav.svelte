@@ -1,7 +1,7 @@
 <script>
-	import { locale, t } from '$lib/i18n.js';
+	import { locale, plain, t } from '$lib/i18n.js';
 
-	let { menuOpen = false, onOpen, onClose, onSelect, onHome } = $props();
+	let { menuOpen = false, active, onOpen, onClose, onSelect, onHome } = $props();
 
 	const items = [
 		{ id: 'about-me', key: 'nav.about' },
@@ -14,7 +14,7 @@
 <svelte:window onkeydown={(e) => menuOpen && e.key === 'Escape' && onClose()} />
 
 <!-- Hamburger -->
-<header>
+<header class:shade={active !== 'home'}>
 	<button type="button" class="bar" onclick={onOpen} aria-label={t('nav.open', $locale)} aria-expanded={menuOpen}>
 		<span class="first-span"></span>
 		<span class="second-span"></span>
@@ -32,8 +32,8 @@
 		<span class="x-second-span"></span>
 	</button>
 	<div class="nav-me">
-		{#each items as item}
-			<button data-text={t(item.key, $locale)} onclick={() => onSelect(item.id)}>{t(item.key, $locale)}</button>
+		{#each items as item, i}
+			<button style:--i={i} style:--n={t(item.key, $locale).length} aria-current={active === item.id ? 'page' : undefined} data-text={plain(t(item.key, $locale))} onclick={() => onSelect(item.id)}>{t(item.key, $locale)}</button>
 		{/each}
 	</div>
 </div>

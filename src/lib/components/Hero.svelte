@@ -1,6 +1,7 @@
 <script>
 	import { particles } from '$lib/actions/particles.js';
 	import { txtRotate } from '$lib/actions/txtRotate.js';
+	import { pointer, reducedMotion } from '$lib/motion.js';
 	import { locale, pick } from '$lib/i18n.js';
 
 	let { visible = true, hero } = $props();
@@ -28,8 +29,11 @@
 	);
 </script>
 
-<section class="hero" id="home" style:display={visible ? 'block' : 'none'}>
-	<div class="particles" id="particles-js" use:particles></div>
+<section class="hero" id="home" style:display={visible ? 'block' : 'none'} use:pointer>
+	<!-- Only while on screen, so the animation costs nothing in other sections -->
+	{#if visible && !reducedMotion()}
+		<div class="particles" id="particles-js" use:particles></div>
+	{/if}
 	<div class="bg-img">
 		{#if bg}
 			<img src={bg} alt="" />
