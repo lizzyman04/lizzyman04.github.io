@@ -155,7 +155,7 @@
 							<span class="info-icon"><span class="css-icon tel-icon"></span></span>
 							<div class="info-details">
 								<h3 class="info-type">{t('ct.mobile', $locale)}</h3>
-								<span class="info-value"><a href="tel:+258877603501" class="tel-link" target="_blank">+258 87 76 03 501</a></span>
+								<span class="info-value"><a href="tel:+258852603501" class="tel-link" target="_blank">+258 85 260 3501</a></span>
 							</div>
 						</div>
 					</li>

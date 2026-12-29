@@ -82,7 +82,7 @@
 						<li><a href="https://www.linkedin.com/in/lizzyman04" class="linkedin-link" aria-label="LinkedIn" target="_blank"><span class="css-icon linkedin-icon"></span></a></li>
 						<li><a href="https://tudocomlizzyman.com" class="blog-link" aria-label="Blog"><span class="css-icon blog-icon"></span></a></li>
 						<li><a href="https://www.instagram.com/lizzyman04" class="instagram-link" aria-label="Instagram" target="_blank"><span class="css-icon instagram-icon"></span></a></li>
-						<li><a href="https://wa.me/+258877603501" class="whatsapp-link" aria-label="WhatsApp" target="_blank"><span class="css-icon whatsapp-icon"></span></a></li>
+						<li><a href="https://wa.me/+258852603501" class="whatsapp-link" aria-label="WhatsApp" target="_blank"><span class="css-icon whatsapp-icon"></span></a></li>
 					</ul>
 				</div>
 			</div>
