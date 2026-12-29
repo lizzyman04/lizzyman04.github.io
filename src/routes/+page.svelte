@@ -16,7 +16,7 @@
 
 	const sections = ['home', 'about-me', 'portfolio', 'hire-me'];
 	const colors = ['#c70039', '#035aa6', '#04a777'];
-	const fromUrl = () => sections.find((id) => id === location.hash.slice(1)) ?? 'home';
+	const fromUrl = () => sections.find((id) => id === location.hash.slice(1).split('/')[0]) ?? 'home';
 
 	// Each section has its own address (/#portfolio), so it can be shared and
 	// the browser's Back button moves between sections.
@@ -26,6 +26,7 @@
 	let breaker = $state(null);
 	let colorIndex = 0;
 	let timers = [];
+	let portfolio = $state();
 
 	function swap(id, then) {
 		active = id;
@@ -57,7 +58,13 @@
 
 	/** Opens the record behind a skill, wherever it lives. */
 	function showRecord(type, id) {
-		select(type === 'project' ? 'portfolio' : 'about-me', () => spotlight(`${type}-${id}`));
+		if (type === 'project') select('portfolio', () => portfolio.show(id));
+		else select('about-me', () => spotlight(`${type}-${id}`));
+	}
+
+	function searchProjects(text) {
+		portfolio.search(text);
+		select('portfolio');
 	}
 </script>
 
@@ -92,8 +99,9 @@
 		skills={c.skills}
 		projects={c.projects}
 		onShow={showRecord}
+		onSearch={searchProjects}
 	/>
-	<Portfolio visible={active === 'portfolio'} projects={c.projects} />
+	<Portfolio bind:this={portfolio} visible={active === 'portfolio'} projects={c.projects} categories={c.project_categories} />
 	<GetInTouch visible={active === 'hire-me'} email={c.profile?.email} />
 </main>
 

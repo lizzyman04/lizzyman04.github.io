@@ -14,7 +14,8 @@
 		experience = [],
 		skills = [],
 		projects = [],
-		onShow
+		onShow,
+		onSearch
 	} = $props();
 
 	const parts = [
@@ -122,7 +123,7 @@
 				<h2 class="skills-title sub-section-title">{t('cv.skills', $locale)}</h2>
 				<p class="skills-description sub-section-description">{t('cv.skillsDesc', $locale)}</p>
 			</div>
-			<Skills {skills} {projects} {experience} {education} {onShow} />
+			<Skills {skills} {projects} {experience} {education} {onShow} {onSearch} />
 		</div>
 	</div>
 </section>

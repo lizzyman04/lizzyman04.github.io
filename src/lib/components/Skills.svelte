@@ -4,7 +4,7 @@
 	import { findEvidence, splitName } from '$lib/evidence.js';
 	import { reducedMotion, reveal } from '$lib/motion.js';
 
-	let { skills = [], projects = [], experience = [], education = [], onShow } = $props();
+	let { skills = [], projects = [], experience = [], education = [], onShow, onSearch } = $props();
 
 	const groups = $derived(
 		skills.map((group) => ({
@@ -16,6 +16,13 @@
 			}))
 		}))
 	);
+
+	const MAX_PROJECTS = 4;
+	const projectCount = (evidence) => evidence.filter((e) => e.type === 'project').length;
+	const brief = (evidence) => {
+		let shown = 0;
+		return evidence.filter((e) => e.type !== 'project' || ++shown <= MAX_PROJECTS);
+	};
 
 	let onlyProven = $state(false);
 	let openId = $state(null);
@@ -60,7 +67,7 @@
 					<div class="evidence" transition:slide={{ duration: reducedMotion() ? 0 : 250 }}>
 						<p>{t('sk.where', $locale)(open.label)}</p>
 						<ul>
-							{#each open.evidence as { type, record } (type + record.id)}
+							{#each brief(open.evidence) as { type, record } (type + record.id)}
 								<li>
 									<button type="button" onclick={() => onShow(type, record.id)}>
 										<span>{t(`sk.${type}`, $locale)}</span>
@@ -69,6 +76,14 @@
 									</button>
 								</li>
 							{/each}
+							{#if projectCount(open.evidence) > MAX_PROJECTS}
+								<li>
+									<button type="button" onclick={() => onSearch(open.label)}>
+										<strong>{t('sk.more', $locale)(projectCount(open.evidence))}</strong>
+										<span class="arrow" aria-hidden="true">→</span>
+									</button>
+								</li>
+							{/if}
 						</ul>
 					</div>
 				{/if}
