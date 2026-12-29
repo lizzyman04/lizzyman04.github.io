@@ -1,9 +1,9 @@
 <script>
 	import { onMount, tick } from 'svelte';
+	import Details from './Details.svelte';
 	import Icon from './Icon.svelte';
 	import Picture from './Picture.svelte';
 	import Stage from './Stage.svelte';
-	import Usage from './Usage.svelte';
 	import { imagesOf } from '$lib/projects.js';
 	import { scrollToChild } from '$lib/motion.js';
 	import { locale, t, pick } from '$lib/i18n.js';
@@ -117,11 +117,6 @@
 						<p class="project-category">{pick(p.category, $locale)}</p>
 						<h2>{pick(p.title, $locale)}</h2>
 						<p class="project-description">{pick(p.description, $locale)}</p>
-						<Usage project={p} />
-						{#if p.platforms?.length}<p class="project-platforms">{p.platforms.join(', ')}</p>{/if}
-						<ul class="project-tech">
-							{#each p.technologies ?? [] as tech}<li>{tech}</li>{/each}
-						</ul>
 						<div class="project-links">
 							{#each Object.entries(pick(p.options, $locale) || {}) as [label, link]}
 								<a href={link} target="_blank" rel="noopener" draggable="false">{label}</a>
@@ -133,6 +128,8 @@
 			</article>
 		{/each}
 	</div>
+
+	<Details project={projects[index]} />
 
 	{#if projects.length > 1}
 		<div class="showcase-nav">
