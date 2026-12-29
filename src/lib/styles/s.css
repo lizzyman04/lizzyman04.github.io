@@ -563,71 +563,206 @@
     }
 }
 
-/* Projects */
-.portfolio-container {
+/* Projects: one slide each, scrolled natively and snapped into place */
+.showcase-bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.showcase-tabs {
+    position: relative;
+    display: flex;
+    flex: 1;
+    gap: clamp(20px, 3vw, 36px);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.showcase-tabs button {
+    --on: 0;
+    flex: none;
+    padding: 12px 0;
+    border: 0;
+    background: linear-gradient(var(--section-alt-color), var(--section-alt-color)) no-repeat left bottom / calc(var(--on) * 100%) 2px;
+    color: color-mix(in srgb, #fff calc(var(--on) * 100%), var(--lucky-grey-color));
+    font: 500 16px/1.4 'Poppins', sans-serif;
+}
+
+.showcase-tabs button:hover {
+    color: #fff;
+}
+
+.showcase-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.showcase-arrows button,
+.viewer-bar button {
     display: grid;
-    gap: clamp(56px, 9vw, 112px);
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid rgb(255 255 255 / .25);
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    transition: background .3s, border-color .3s, opacity .3s;
+}
+
+.showcase-arrows button:hover:enabled,
+.viewer-bar button:hover {
+    border-color: var(--section-alt-color);
+    background: var(--action);
+}
+
+.showcase-arrows button:disabled {
+    opacity: .35;
+}
+
+.showcase-track {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.showcase-track.dragging {
+    scroll-snap-type: none;
+    user-select: none;
+}
+
+.showcase-track.dragging .shot,
+.showcase-track.dragging a {
+    pointer-events: none;
 }
 
 .project {
-    --x: .5;
-    --y: .5;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    border-radius: 14px;
+    flex: 0 0 100%;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(28px, 4.5vw, 64px);
+    min-width: 0;
+    border-radius: 20px;
+    outline: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    view-timeline: --slide inline;
 }
 
-.project-image {
-    grid-area: 1 / 1 / 2 / 9;
+.project.spotlit {
+    animation-name: spotlit-inset;
+}
+
+@keyframes spotlit-inset {
+    0%, 60% {
+        box-shadow: inset 0 0 0 2px var(--section-alt-color);
+    }
+}
+
+.project-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 11;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 20px;
     background: var(--surface);
 }
 
-.project-image img {
+/* The stage takes its light from the project's own picture */
+.project-glow {
+    position: absolute;
+    inset: -20%;
+    width: 140%;
+    height: 140%;
+    object-fit: cover;
+    filter: blur(56px) saturate(1.3) brightness(.4);
+}
+
+.shot {
+    grid-area: 1 / 1;
+    position: relative;
+    width: 84%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    box-shadow: 0 24px 50px rgb(0 0 0 / .45);
+    transition: transform .7s var(--ease), box-shadow .7s var(--ease);
+}
+
+.shot img {
     display: block;
     width: 100%;
-    aspect-ratio: auto 16 / 10;
-    transform: scale(1.02) translate(calc((.5 - var(--x)) * 1.5%), calc((.5 - var(--y)) * 1.5%));
-    transition: transform .8s var(--ease);
+    max-height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
 }
 
-.project-text {
-    position: relative;
-    z-index: 1;
-    grid-area: 1 / 7 / 2 / 13;
-    margin-bottom: 40px;
-    padding: clamp(24px, 3vw, 40px);
+.shot:hover {
+    transform: scale(1.03);
+}
+
+.shot:focus-visible,
+.project-links a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Several pictures are held like a hand of cards that opens on the current slide */
+.fan .shot {
+    z-index: calc(3 - max(var(--i), -1 * var(--i)));
+    width: auto;
+    height: 84%;
     border-radius: 14px;
-    background: #080808;
-    box-shadow: 0 30px 60px rgb(0 0 0 / .45);
+    transform: translateX(calc(var(--i) * 22%)) rotate(calc(var(--i) * 3deg));
 }
 
-.project:nth-child(even) .project-image {
-    grid-column: 5 / 13;
+.fan .shot img {
+    width: auto;
+    height: 100%;
+    aspect-ratio: 9 / 16;
 }
 
-.project:nth-child(even) .project-text {
-    grid-column: 1 / 7;
+.current .fan .shot {
+    transform: translate(calc(var(--i) * 76%), calc(max(var(--i), -1 * var(--i)) * 4%)) rotate(calc(var(--i) * 7deg));
+}
+
+.current .fan .shot:hover,
+.current .fan .shot:focus-visible {
+    z-index: 5;
+    transform: translate(calc(var(--i) * 80%), -2%) scale(1.05);
 }
 
 .project-category {
     color: var(--lucky-grey-color);
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .project-text h2 {
-    margin: 4px 0 12px;
-    color: var(--section-alt-color);
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
-    font-weight: 600;
-    line-height: 1.2;
+    margin: 6px 0 16px;
+    color: #fff;
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    text-wrap: balance;
 }
 
-.project-text h2 + p {
+.project-description {
+    max-width: 46ch;
     color: #cfcfcf;
     line-height: 1.7;
+    text-wrap: pretty;
 }
 
 .project-tech {
@@ -673,17 +808,84 @@
     font-weight: 500;
 }
 
-@media (max-width: 860px) {
-    .project-image,
-    .project-text,
-    .project:nth-child(even) .project-image,
-    .project:nth-child(even) .project-text {
-        grid-area: auto / 1 / auto / 13;
+/* The text drifts in slower than its slide, where the browser supports it */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .project-text {
+            animation: slide-text linear both;
+            animation-timeline: --slide;
+        }
+    }
+}
+
+@keyframes slide-text {
+    0% {
+        opacity: 0;
+        translate: 35% 0;
     }
 
-    .project-text {
-        margin: -32px 14px 0;
+    45%, 55% {
+        opacity: 1;
+        translate: 0 0;
     }
+
+    100% {
+        opacity: 0;
+        translate: -35% 0;
+    }
+}
+
+@media (max-width: 860px) {
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+    }
+
+    .showcase-arrows {
+        display: none;
+    }
+}
+
+/* Picture viewer */
+.viewer {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+}
+
+.viewer::backdrop {
+    background: rgb(5 5 5 / .9);
+}
+
+.viewer > img {
+    display: block;
+    max-width: 92vw;
+    max-height: calc(100dvh - 130px);
+    border-radius: 14px;
+    view-transition-name: shot;
+}
+
+.viewer-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.viewer-bar .viewer-close {
+    width: auto;
+    padding: 0 24px;
+    border-radius: 99px;
+    font: 500 15px 'Poppins', sans-serif;
+}
+
+::view-transition-group(shot) {
+    animation-duration: .5s;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
 }
 
 .portfolio-see-more {

@@ -77,6 +77,12 @@ const messages = {
 
 		'pf.title': 'PORTFÓLIO',
 		'pf.subtitle': 'Alguns dos meus trabalhos',
+		'pf.projects': 'Projectos',
+		'pf.prev': 'Projecto anterior',
+		'pf.next': 'Projecto seguinte',
+		'pf.zoom': 'Ampliar imagem',
+		'pf.prevShot': 'Imagem anterior',
+		'pf.nextShot': 'Imagem seguinte',
 		'pf.seeMore': 'Clique-me para apreciar mais das minhas criações 🙃',
 
 
@@ -167,6 +173,12 @@ const messages = {
 
 		'pf.title': 'PORTFOLIO',
 		'pf.subtitle': 'Some of my works',
+		'pf.projects': 'Projects',
+		'pf.prev': 'Previous project',
+		'pf.next': 'Next project',
+		'pf.zoom': 'Enlarge image',
+		'pf.prevShot': 'Previous image',
+		'pf.nextShot': 'Next image',
 		'pf.seeMore': 'Click me to enjoy more of my creations 🙃',
 
 
